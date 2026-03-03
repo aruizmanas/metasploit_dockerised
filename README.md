@@ -30,10 +30,21 @@ Metasploit is significantly faster and more powerful when backed by a database. 
 Code snippet
 
     msf6 > db_status
-
     Success: [*] Connected to msf. Connection type: postgresql.
-
     Failure: [*] postgresql selected, no connection. (Wait a few seconds and restart the containers if this persists).
+
+If no connection to the database is reported:
+
+    msf6 > db_status
+    [*] postgresql selected, no connection
+
+Connect msfconsole to our running postgres instance:
+
+    msf6 > db_connect msf:password@127.0.0.1:5432/msf
+    [*] Connected to Postgres data service: 127.0.0.1/msf
+    msf6 > db_status
+    [*] Connected to msf. Connection type: postgresql. Connection name: local_db_service.
+
 
 ## 4. Network Configuration (Host Mode)
 
