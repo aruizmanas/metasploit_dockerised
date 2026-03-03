@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:14-alpine
+    network_mode: "host" # Database also needs to be on host to communicate easily
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: msf
+      POSTGRES_DB: msf
+    volumes:
+      - ./msf_db:/var/lib/postgresql/data
+
+  msf:
+    image: metasploitframework/metasploit-framework:latest
+    network_mode: "host" # Binds MSF directly to your host's IP
+    environment:
+      # We use 127.0.0.1 because both containers share the host's loopback
+      DATABASE_URL: postgres://msf:password@127.0.0.1:5432/msf
+    volumes:
+      - ./msf_data:/home/msf/.msf4
+    stdin_open: true
+    tty: true
+    entrypoint: /bin/bash -c "sleep 5 && ./msfconsole -q"
